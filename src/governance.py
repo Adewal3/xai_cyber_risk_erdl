@@ -1,16 +1,12 @@
 """
 Component 6: Governance, Audit, and Continuous Learning Module
-(thesis Section 3.3.6)
 
 Maintains an append-only audit log linking each decision back to its
-originating prediction and explanation (traceability, per thesis Section
-3.6.1), aggregates a compliance summary report, and retains analyst
-overrides as a feedback signal for future recommendation-mapping refinement.
+originating prediction and explanation (traceability), aggregates a
+compliance summary report, and retains analyst overrides as a feedback
+signal for future recommendation-mapping refinement.
 
-Consistent with the forensic-XAI literature this design draws on (Hermosilla
-et al., 2025, cited in the thesis), SHAP-based explanations are what get
-written to the permanent audit record, since they showed stronger fidelity
-and stability for auditability than LIME in that comparative study.
+SHAP-based explanations are written to the permanent audit record.
 """
 
 import json
@@ -41,8 +37,7 @@ def build_audit_record(
 ) -> dict:
     """
     Assemble a single immutable audit record from the outputs of
-    Components 2-5 for one instance. This is the row that would appear in
-    Table 3.3 (the traceability worked example) of the thesis.
+    Components 2-5 for one instance.
     """
     audit_id = f"AUD-{instance_id}"
     record = {
@@ -92,7 +87,7 @@ def load_audit_log(log_path: str):
 def generate_compliance_report(log_path: str) -> dict:
     """
     Aggregate the audit log into a summary compliance report suitable for
-    presentation to a risk committee or auditor, per thesis Section 3.3.6.
+    presentation to a risk committee or auditor.
     """
     import pandas as pd
 
@@ -121,11 +116,10 @@ def generate_compliance_report(log_path: str) -> dict:
 def extract_override_feedback(log_path: str):
     """
     Extract the subset of audit records where the analyst overrode the
-    system's recommendation. This is the feedback signal thesis Section
-    3.3.6 describes as feeding future recommendation-mapping refinement and,
-    eventually, model retraining, the continuous-learning loop that is
-    described architecturally but not executed iteratively in this
-    dissertation's experimental timeline.
+    system's recommendation. This is the feedback signal intended to feed
+    future recommendation-mapping refinement and, eventually, model
+    retraining. The continuous-learning loop is part of the architecture but
+    is not executed iteratively in this implementation.
     """
     records = load_audit_log(log_path)
     overrides = [r for r in records if r.get("decision") == "override"]

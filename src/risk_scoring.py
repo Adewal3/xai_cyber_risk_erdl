@@ -1,12 +1,11 @@
 """
 Component 4: Dynamic Risk Scoring and Recommendation Module
-(thesis Section 3.3.4)
 
 Implements the core risk-scoring formula:
     Risk Score = Threat Probability x Asset Criticality x Vulnerability Exposure
 each normalised to [0, 1], banded into Low/Medium/High/Critical.
 
-Also implements the recommendation-mapping lookup (Table 3.2 in the thesis),
+Also implements the recommendation-mapping lookup,
 which translates top-ranked SHAP features into candidate remediation controls.
 
 Asset criticality and vulnerability exposure are NOT present in CICIDS2017 and
@@ -114,10 +113,10 @@ def compute_risk_score(
     }
 
 
-# --- Recommendation mapping table (matches thesis Table 3.2 exactly) ------
+# --- Recommendation mapping table ------------------------------------------
 # Keys are substrings matched (case-insensitive) against the top-ranked SHAP
 # feature name for a given instance. Extend cautiously and keep the mapping
-# small and well-evidenced, per the scope discussion in thesis Section 3.3.4.
+# small and well-evidenced.
 RECOMMENDATION_TABLE = [
     {
         "feature_pattern": "failed_login|login_attempt|auth",
@@ -182,7 +181,7 @@ def map_feature_to_recommendation(top_feature_name: str) -> dict:
         "rationale": (
             "Top feature did not match any entry in the curated recommendation table; "
             "this is expected for features outside the five representative patterns "
-            "scoped in the thesis and should be logged for future table expansion."
+            "and should be logged for future table expansion."
         ),
     }
 

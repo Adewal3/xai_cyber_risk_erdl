@@ -1,14 +1,12 @@
 """
 Component 5: Human Validation and Analyst Review Layer
-(thesis Section 3.3.5)
 
 Presents a scored, explained, and control-mapped instance to a reviewer and
-records one of three decisions: accept, override, or escalate. In this
-scaffold, `simulate_analyst_decision` stands in for a real analyst during
-development/testing; `record_human_decision` is the function you'd call from
-an actual review interface (or, for the dissertation demonstration, from a
-manual review pass over a sample of instances, per the future-work scoping
-in thesis Section 3.3.5).
+records one of three decisions: accept, override, or escalate.
+`real_analyst_decision` collects a decision from a human reviewer at the
+console and was used for the manual review pass reported in the thesis.
+`simulate_analyst_decision` stands in for a reviewer during development and
+testing only.
 """
 
 import random
@@ -54,8 +52,7 @@ def record_human_decision(
 def real_analyst_decision(erdl_output: dict, reviewer_id: str) -> dict:
     """
     Presents a single ERDL Component 4 output to a human reviewer via the
-    console and records their actual decision. This is the intended mode
-    for operational use (see thesis Section 3.3.5).
+    console and records their actual decision.
     """
     print("=" * 60)
     print(f"Instance ID:          {erdl_output.get('instance_id')}")
@@ -92,14 +89,16 @@ def simulate_analyst_decision(erdl_output: dict, seed: int = RANDOM_SEED) -> dic
     FOR DEVELOPMENT/TESTING ONLY. Simulates an analyst decision so the
     pipeline can be run end to end before a real review process is in place.
     Simulated decisions demonstrate the workflow only and are not evidence
-    of analyst agreement (see thesis Section 3.3.5).
+    of analyst agreement.
 
     Decision logic: critical/high risk scores are mostly accepted (the
     recommendation is trusted), medium risk instances are occasionally
     overridden, and a small fraction of all instances are escalated,
     loosely mirroring realistic analyst behaviour for demonstration purposes.
     """
-    rng = random.Random(seed)
+    # Seed per instance so different instances get different (but
+    # reproducible) simulated decisions.
+    rng = random.Random(f"{seed}-{erdl_output.get('instance_id', '')}")
     band = erdl_output.get("risk_band", "Medium")
 
     roll = rng.random()

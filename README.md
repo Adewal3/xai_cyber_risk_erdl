@@ -2,8 +2,8 @@
 
 Code accompanying the MIT thesis *An Explainable AI Framework for Dynamic Cyber Risk Assessment in
 Financial Sector Hybrid Cloud Environments* (Adewale Olore, Miva Open University, 2026). It
-implements the six-component ERDL architecture described in Section 3.3 of the thesis, evaluated on
-the CICIDS2017 intrusion detection dataset.
+implements the six-component ERDL architecture, evaluated on the CICIDS2017 intrusion detection
+dataset.
 
 ## Component-to-code map
 
@@ -58,14 +58,13 @@ International Conference on Information Systems Security and Privacy (ICISSP)*, 
 
 - **Random seed**: 42, fixed everywhere for reproducibility.
 - **Risk score formula**: `Risk = Threat Probability x Asset Criticality x Vulnerability Exposure`,
-  each normalised to [0,1]. Bands: Low 0 to 0.25, Medium 0.26 to 0.50, High 0.51 to 0.75,
-  Critical 0.76 to 1.00.
+  each normalised to [0,1]. Bands: Low below 0.25, Medium 0.25 to below 0.50, High 0.50 to
+  below 0.75, Critical 0.75 and above.
 - **Asset criticality and vulnerability exposure**: CICIDS2017 does not record which assets matter
   more, so these values are assigned through a simple documented rule (see `ASSET_CRITICALITY_MAP`
   in `src/risk_scoring.py`). They are illustrative and should be adapted to a specific
   institution's asset inventory.
-- **Recommendation mapping**: matches Table 3.2 of the thesis (5 representative
-  SHAP-feature-to-control pairs). The mapping is deliberately scoped to a small, defensible set
+- **Recommendation mapping**: 5 representative SHAP-feature-to-control pairs. The mapping is deliberately scoped to a small, defensible set
   rather than a fully generalised engine.
 - **SHAP computation**: uses `TreeExplainer`. Global summary plots are computed on a
   representative subsample (default 3,000 rows) rather than the full test set, to keep
@@ -76,8 +75,9 @@ International Conference on Information Systems Security and Privacy (ICISSP)*, 
 - Hyperparameters, the SMOTE strategy, and the asset criticality scheme reflect the configuration
   used in the thesis. Treat them as a reference baseline, not a production setting.
 - `src/human_validation.py` includes a simulated analyst mode for running the pipeline end to end
-  without a live reviewer. Simulated decisions demonstrate the workflow only.
-- Every module raises a clear error if `data/raw/` is empty.
+  without a live reviewer. Simulated decisions demonstrate the workflow only. The reported review
+  results come from a manual review pass using `real_analyst_decision`.
+- Preprocessing raises a clear error if `data/raw/` is empty.
 
 ## Licence
 

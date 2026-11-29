@@ -1,13 +1,12 @@
 """
 Component 3: XAI Explanation Module
-(thesis Section 3.3.3)
 
 Applies SHAP TreeExplainer for global and local feature-attribution
 explanations, and LIME for complementary local surrogate explanations.
 
-Design choice: global SHAP summary
-plots are computed on a representative subsample rather than the full test
-set, since SHAP's computational cost scales with both rows and features.
+Design choice: global SHAP summary plots are computed on a representative
+subsample rather than the full test set, since SHAP's computational cost
+scales with both rows and features.
 This is standard practice for laptop-scale hardware and does not affect the
 validity of per-instance (local) explanations, which are always computed
 on the specific instance being explained.
@@ -26,7 +25,7 @@ def build_shap_explainer(model) -> shap.TreeExplainer:
     """
     Build a SHAP TreeExplainer for the trained XGBoost model. TreeExplainer
     is used (not KernelExplainer) because it is exact and polynomial-time
-    for tree ensembles, per thesis Section 2.1.4.
+    for tree ensembles.
     """
     return shap.TreeExplainer(model)
 
@@ -141,7 +140,7 @@ def shap_value_consistency(
     """
     Assess SHAP value stability by computing SHAP values across repeated
     random subsamples of the test set and measuring the variance of each
-    feature's mean absolute SHAP value across runs, per thesis Section 3.6.
+    feature's mean absolute SHAP value across runs.
     """
     records = []
     for i in range(n_subsamples):

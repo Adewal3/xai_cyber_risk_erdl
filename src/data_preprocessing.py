@@ -1,14 +1,13 @@
 """
 Component 1: Multi-Source Data Ingestion and Preprocessing Module
-(thesis Section 3.3.1)
 
 Loads raw CICIDS2017 CSV files, cleans them, encodes labels, scales features,
 applies SMOTE to the training set, and returns a train/test split ready for
 Component 2 (classification).
 
 Hybrid-cloud telemetry sources beyond CICIDS2017 (AD, IAM, CloudTrail, WAF, etc.)
-are represented conceptually in the thesis architecture diagram but are not
-ingested here; this module is scoped to the CICIDS2017 experimental demonstration.
+are part of the conceptual ERDL architecture but are not ingested here; this
+module is scoped to the CICIDS2017 experimental demonstration.
 """
 
 import glob
@@ -107,7 +106,7 @@ def split_and_balance(
     """
     Stratified train/test split, then apply SMOTE to the TRAINING set only
     (the test set must stay in its natural, imbalanced form to represent
-    realistic deployment conditions, per thesis Section 3.6 evaluation strategy).
+    realistic deployment conditions).
     """
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=test_size, random_state=RANDOM_SEED, stratify=y
