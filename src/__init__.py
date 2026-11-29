@@ -1,7 +1,7 @@
 """
 Explainable Risk Decision Layer (ERDL) source package.
 
-Six modules, one per architecture component from Chapter 3 of the thesis:
+Six modules, one per architecture component from Section 3.3 of the thesis:
     data_preprocessing  -> Component 1
     classification       -> Component 2
     explainability        -> Component 3

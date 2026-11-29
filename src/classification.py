@@ -1,6 +1,6 @@
 """
 Component 2: XGBoost Threat Classification Engine
-(Thesis Chapter 3, section 3.3.2)
+(thesis Section 3.3.2)
 
 Trains a multi-class XGBoost classifier with cross-validation, and evaluates
 it against baseline classifiers (Logistic Regression, Random Forest) as
@@ -36,7 +36,7 @@ def train_xgboost(
     Train the primary XGBoost multi-class classifier.
 
     If tune_hyperparameters=True, runs a RandomizedSearchCV with 5-fold
-    stratified cross-validation (per Chapter 3, section 3.3.2). Randomized
+    stratified cross-validation (per thesis Section 3.3.2). Randomized
     rather than exhaustive grid search is used deliberately to keep total
     runtime reasonable on laptop-scale hardware.
     """
@@ -79,7 +79,7 @@ def train_xgboost(
 def train_baselines(X_train: pd.DataFrame, y_train: pd.Series) -> dict:
     """
     Train baseline classifiers (Logistic Regression, Random Forest) for
-    comparison against XGBoost, per Chapter 3 section 3.6.
+    comparison against XGBoost, per thesis Section 3.6.
     """
     models = {
         "LogisticRegression": LogisticRegression(
@@ -100,7 +100,7 @@ def evaluate_model(
 ) -> dict:
     """
     Compute accuracy, precision, recall, F1 (weighted), AUC-ROC, and the
-    per-class classification report, per Chapter 3 section 3.6.
+    per-class classification report, per thesis Section 3.6.
     """
     y_pred = model.predict(X_test)
     y_proba = model.predict_proba(X_test)

@@ -1,6 +1,6 @@
 """
 Component 5: Human Validation and Analyst Review Layer
-(Thesis Chapter 3, section 3.3.5)
+(thesis Section 3.3.5)
 
 Presents a scored, explained, and control-mapped instance to a reviewer and
 records one of three decisions: accept, override, or escalate. In this
@@ -8,7 +8,7 @@ scaffold, `simulate_analyst_decision` stands in for a real analyst during
 development/testing; `record_human_decision` is the function you'd call from
 an actual review interface (or, for the dissertation demonstration, from a
 manual review pass over a sample of instances, per the future-work scoping
-in Chapter 3 section 3.3.5).
+in thesis Section 3.3.5).
 """
 
 import random
@@ -54,9 +54,8 @@ def record_human_decision(
 def real_analyst_decision(erdl_output: dict, reviewer_id: str) -> dict:
     """
     Presents a single ERDL Component 4 output to a human reviewer via the
-    console and records their actual decision. Used to generate the
-    Chapter 5 results, replacing simulate_analyst_decision once the pipeline
-    has been validated end to end (see Chapter 3 section 3.3.5).
+    console and records their actual decision. This is the intended mode
+    for operational use (see thesis Section 3.3.5).
     """
     print("=" * 60)
     print(f"Instance ID:          {erdl_output.get('instance_id')}")
@@ -92,8 +91,8 @@ def simulate_analyst_decision(erdl_output: dict, seed: int = RANDOM_SEED) -> dic
     """
     FOR DEVELOPMENT/TESTING ONLY. Simulates an analyst decision so the
     pipeline can be run end to end before a real review process is in place.
-    Do not use simulated decisions in the Chapter 5 results, only decisions
-    from an actual review pass (see Chapter 3 section 3.3.5 future-work note).
+    Simulated decisions demonstrate the workflow only and are not evidence
+    of analyst agreement (see thesis Section 3.3.5).
 
     Decision logic: critical/high risk scores are mostly accepted (the
     recommendation is trusted), medium risk instances are occasionally

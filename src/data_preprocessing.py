@@ -1,6 +1,6 @@
 """
 Component 1: Multi-Source Data Ingestion and Preprocessing Module
-(Thesis Chapter 3, section 3.3.1)
+(thesis Section 3.3.1)
 
 Loads raw CICIDS2017 CSV files, cleans them, encodes labels, scales features,
 applies SMOTE to the training set, and returns a train/test split ready for
@@ -107,7 +107,7 @@ def split_and_balance(
     """
     Stratified train/test split, then apply SMOTE to the TRAINING set only
     (the test set must stay in its natural, imbalanced form to represent
-    realistic deployment conditions, per Chapter 3 section 3.6 evaluation strategy).
+    realistic deployment conditions, per thesis Section 3.6 evaluation strategy).
     """
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=test_size, random_state=RANDOM_SEED, stratify=y

@@ -1,6 +1,6 @@
 """
 Component 4: Dynamic Risk Scoring and Recommendation Module
-(Thesis Chapter 3, section 3.3.4)
+(thesis Section 3.3.4)
 
 Implements the core risk-scoring formula:
     Risk Score = Threat Probability x Asset Criticality x Vulnerability Exposure
@@ -10,8 +10,8 @@ Also implements the recommendation-mapping lookup (Table 3.2 in the thesis),
 which translates top-ranked SHAP features into candidate remediation controls.
 
 Asset criticality and vulnerability exposure are NOT present in CICIDS2017 and
-must be assigned via a documented, defensible scheme. The scheme below is a
-starting point, adjust it and justify your choices explicitly in Chapter 4.
+must be assigned via a documented scheme. The values below are illustrative
+and should be adapted to a specific institution's asset inventory.
 """
 
 import pandas as pd
@@ -19,7 +19,7 @@ import pandas as pd
 # --- Design decision: asset criticality by predicted attack class ---------
 # CICIDS2017 class labels vary slightly by source file; normalise to these
 # keys when encoding. Values are illustrative starting points on a 0-1 scale
-# and should be justified against a stated rationale in Chapter 4 (e.g.
+# and follow a stated rationale (e.g.
 # "web-facing and infiltration-adjacent assets are scored as more critical
 # than isolated port-scanning targets because they carry higher potential
 # business impact").
@@ -117,7 +117,7 @@ def compute_risk_score(
 # --- Recommendation mapping table (matches thesis Table 3.2 exactly) ------
 # Keys are substrings matched (case-insensitive) against the top-ranked SHAP
 # feature name for a given instance. Extend cautiously and keep the mapping
-# small and well-evidenced, per the scope discussion in Chapter 3 section 3.3.4.
+# small and well-evidenced, per the scope discussion in thesis Section 3.3.4.
 RECOMMENDATION_TABLE = [
     {
         "feature_pattern": "failed_login|login_attempt|auth",
@@ -182,7 +182,7 @@ def map_feature_to_recommendation(top_feature_name: str) -> dict:
         "rationale": (
             "Top feature did not match any entry in the curated recommendation table; "
             "this is expected for features outside the five representative patterns "
-            "scoped in Chapter 3 and should be logged for future table expansion."
+            "scoped in the thesis and should be logged for future table expansion."
         ),
     }
 

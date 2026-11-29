@@ -1,6 +1,6 @@
 """
 Component 6: Governance, Audit, and Continuous Learning Module
-(Thesis Chapter 3, section 3.3.6)
+(thesis Section 3.3.6)
 
 Maintains an append-only audit log linking each decision back to its
 originating prediction and explanation (traceability, per Chapter 3 section
@@ -92,7 +92,7 @@ def load_audit_log(log_path: str):
 def generate_compliance_report(log_path: str) -> dict:
     """
     Aggregate the audit log into a summary compliance report suitable for
-    presentation to a risk committee or auditor, per Chapter 3 section 3.3.6.
+    presentation to a risk committee or auditor, per thesis Section 3.3.6.
     """
     import pandas as pd
 
