@@ -1,0 +1,22 @@
+# Dataset (large; download directly from CIC, do not commit)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Model artifacts and outputs
+outputs/models/*
+!outputs/models/.gitkeep
+outputs/figures/*.png
+outputs/audit_logs/*.jsonl
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+*.egg-info/
+
+# macOS
+.DS_Store
