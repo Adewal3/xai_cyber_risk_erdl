@@ -132,3 +132,57 @@ def evaluate_model(
     print("\n" + metrics["classification_report"])
 
     return metrics
+
+
+def plot_confusion_matrix(
+    model,
+    X_test: pd.DataFrame,
+    y_test: pd.Series,
+    class_names: list,
+    out_path: str = None,
+    title: str = None,
+):
+    """
+    Plot a row-normalised confusion matrix for the test set, showing the
+    proportion of each true class assigned to each predicted class. Cells
+    below 1% are left unlabelled to keep the chart readable.
+    """
+    import matplotlib.pyplot as plt
+
+    y_pred = model.predict(X_test)
+
+    # CICIDS2017 web attack labels contain a broken character in place of
+    # the dash (e.g. "Web Attack � Brute Force"); replace it for display.
+    class_labels = [str(c).replace("�", "-") for c in class_names]
+
+    cm = confusion_matrix(y_test, y_pred, labels=range(len(class_labels)))
+    cm_normalized = cm.astype("float") / cm.sum(axis=1, keepdims=True)
+
+    if title is None:
+        title = f"Confusion Matrix: XGBoost Classifier (Test Set, n = {len(y_test):,})"
+
+    fig, ax = plt.subplots(figsize=(11, 9))
+    im = ax.imshow(cm_normalized, cmap="Blues", vmin=0, vmax=1)
+
+    ax.set_xticks(range(len(class_labels)))
+    ax.set_yticks(range(len(class_labels)))
+    ax.set_xticklabels(class_labels, rotation=45, ha="right", fontsize=8)
+    ax.set_yticklabels(class_labels, fontsize=8)
+    ax.set_xlabel("Predicted Label", fontsize=11, fontweight="bold")
+    ax.set_ylabel("True Label", fontsize=11, fontweight="bold")
+    ax.set_title(title, fontsize=12, fontweight="bold")
+
+    for i in range(len(class_labels)):
+        for j in range(len(class_labels)):
+            val = cm_normalized[i, j]
+            if val > 0.01:
+                color = "white" if val > 0.5 else "black"
+                ax.text(j, i, f"{val:.0%}", ha="center", va="center", color=color, fontsize=7)
+
+    plt.colorbar(im, ax=ax, label="Proportion of true class")
+    plt.tight_layout()
+    if out_path:
+        plt.savefig(out_path, dpi=200, bbox_inches="tight", facecolor="white")
+        print(f"Saved confusion matrix to {out_path}")
+    plt.show()
+    return cm
