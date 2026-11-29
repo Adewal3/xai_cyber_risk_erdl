@@ -54,6 +54,28 @@ Dataset reference: Sharafaldin, I., Lashkari, A. H., and Ghorbani, A. A. (2018).
 a new intrusion detection dataset and intrusion traffic characterization. *Proceedings of the 4th
 International Conference on Information Systems Security and Privacy (ICISSP)*, 108-116.
 
+## Running the pipeline
+
+```bash
+conda activate erdl
+jupyter lab notebooks/00_pipeline_overview.ipynb
+```
+
+Run the cells from top to bottom. Points to be aware of:
+
+- **Training sample.** After SMOTE, the balanced training set is about 25 million rows. The
+  notebook trains XGBoost on a 10% stratified sample of it (`USE_SAMPLE = True`,
+  `SAMPLE_FRACTION = 0.1`) to fit laptop memory. Set `USE_SAMPLE = False` to train on the full set.
+  The test set is never sampled or oversampled.
+- **Manual review step.** The analyst review cell uses `real_analyst_decision`, which pauses and
+  waits for keyboard input (accept / override / escalate, plus optional notes) for each selected
+  instance. "Run All" will appear to stop at this cell until you respond.
+- **Hardware.** The reported run used a MacBook Air M1 with 16 GB RAM. Loading, cleaning and SMOTE
+  are the most memory-intensive steps.
+- **Outputs.** Figures are written to `outputs/figures/` and the audit log to
+  `outputs/audit_logs/`. Neither is version-controlled; the notebook keeps the saved outputs
+  reported in the thesis.
+
 ## Design decisions
 
 - **Random seed**: 42, fixed everywhere for reproducibility.
