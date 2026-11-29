@@ -4,7 +4,7 @@ Component 2: XGBoost Threat Classification Engine
 
 Trains a multi-class XGBoost classifier with cross-validation, and evaluates
 it against baseline classifiers (Logistic Regression, Random Forest) as
-specified in the Chapter 3 evaluation strategy (section 3.6).
+specified in the thesis evaluation strategy (section 3.6).
 """
 
 import numpy as np

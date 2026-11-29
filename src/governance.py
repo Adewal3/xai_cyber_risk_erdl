@@ -3,7 +3,7 @@ Component 6: Governance, Audit, and Continuous Learning Module
 (thesis Section 3.3.6)
 
 Maintains an append-only audit log linking each decision back to its
-originating prediction and explanation (traceability, per Chapter 3 section
+originating prediction and explanation (traceability, per thesis Section
 3.6.1), aggregates a compliance summary report, and retains analyst
 overrides as a feedback signal for future recommendation-mapping refinement.
 
@@ -121,7 +121,7 @@ def generate_compliance_report(log_path: str) -> dict:
 def extract_override_feedback(log_path: str):
     """
     Extract the subset of audit records where the analyst overrode the
-    system's recommendation. This is the feedback signal Chapter 3 section
+    system's recommendation. This is the feedback signal thesis Section
     3.3.6 describes as feeding future recommendation-mapping refinement and,
     eventually, model retraining, the continuous-learning loop that is
     described architecturally but not executed iteratively in this
